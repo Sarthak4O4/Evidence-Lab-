@@ -1,0 +1,13 @@
+{
+  "name": "evidence-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Auditable multi-agent research and fact-verification workspace",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/research.test.js",
+    "check": "node --check server.js && node --check src/research.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=18" }
+}

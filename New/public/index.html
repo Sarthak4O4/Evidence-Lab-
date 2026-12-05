@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Evidence Lab — an auditable research and fact-verification workspace." />
+    <title>Evidence Lab — Auditable Research</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Evidence Lab home"><span class="brand-mark">✦</span> Evidence Lab</a>
+        <div class="trust-note"><span class="pulse"></span> Evidence-first research workspace</div>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <p class="eyebrow">RESEARCH • VERIFY • PUBLISH</p>
+          <h1>Make the research trail as useful as the answer.</h1>
+          <p class="lede">A transparent three-agent workflow that extracts source-backed statements, cross-checks them, and makes uncertainty visible.</p>
+        </div>
+        <div class="hero-card">
+          <span class="card-label">GUARDRAIL</span>
+          <strong>Claims never appear without evidence.</strong>
+          <p>Every statement below is copied from a supplied source and opens to its citation excerpt.</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Research workspace">
+        <aside class="control-panel">
+          <div class="panel-heading"><p class="eyebrow">01 / BRIEF</p><h2>Ask a focused question</h2></div>
+          <label for="question">Research question</label>
+          <textarea id="question" rows="4" maxlength="500">What do the supplied sources say about the Aurora Grid modernization timeline and its expected customer impact?</textarea>
+          <div class="question-meta"><span id="question-count">0 / 500</span><button id="load-demo" class="text-button" type="button">Restore demo</button></div>
+
+          <div class="sources-heading">
+            <div><p class="eyebrow">02 / EVIDENCE</p><h2>Source packet</h2></div>
+            <button id="add-source" class="icon-button" type="button" aria-label="Add source">+</button>
+          </div>
+          <p class="small-copy">Paste primary documents, articles, or transcripts. The app does not silently browse or invent citations.</p>
+          <div id="source-list" class="source-list"></div>
+          <button id="run-research" class="run-button" type="button"><span>Run evidence review</span><span aria-hidden="true">→</span></button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </aside>
+
+        <section class="results" aria-live="polite">
+          <div id="empty-state" class="empty-state" hidden>
+            <span>⌁</span><h2>Ready for evidence</h2><p>Provide a question and source packet, then run the review.</p>
+          </div>
+          <div id="report" hidden>
+            <div class="report-header">
+              <div><p class="eyebrow">RESEARCH BRIEF</p><h2 id="brief-question"></h2><p id="generated-at" class="timestamp"></p></div>
+              <button id="copy-brief" class="secondary-button" type="button">Copy brief</button>
+            </div>
+            <div class="metric-row">
+              <article class="metric score"><span>Groundedness</span><strong id="groundedness">—</strong><small>Evidence-weighted support</small></article>
+              <article class="metric"><span>Sources reviewed</span><strong id="sources-reviewed">—</strong><small id="source-mix">—</small></article>
+              <article class="metric"><span>Claim status</span><strong id="claim-count">—</strong><small>Open any claim to inspect proof</small></article>
+            </div>
+            <div class="report-grid">
+              <article class="brief-card"><div class="section-title"><p class="eyebrow">EDITOR'S SYNTHESIS</p><span class="agent-state done">Complete</span></div><p id="summary" class="summary"></p></article>
+              <article class="risk-card"><div class="section-title"><p class="eyebrow">REVIEW NOTES</p><span class="agent-state attention">Human check</span></div><ul id="risk-flags"></ul></article>
+            </div>
+            <section class="claims-section">
+              <div class="section-title"><div><p class="eyebrow">CLAIM LEDGER</p><h3>What the sources actually support</h3></div><p class="small-copy">Click a claim to inspect its evidence.</p></div>
+              <div id="claims" class="claims"></div>
+            </section>
+            <section class="agents-section"><p class="eyebrow">AUDIT TRAIL</p><div id="agent-log" class="agent-log"></div></section>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog id="evidence-dialog"><div class="dialog-head"><div><p class="eyebrow">SOURCE EVIDENCE</p><h2 id="dialog-claim"></h2></div><button id="close-dialog" class="icon-button" type="button" aria-label="Close evidence">×</button></div><div id="citation-list"></div></dialog>
+    <template id="source-template">
+      <article class="source-editor">
+        <div class="source-editor-head"><span class="source-number"></span><button class="remove-source text-button" type="button">Remove</button></div>
+        <div class="source-fields"><label>Title<input class="source-title" maxlength="140" placeholder="Document title" /></label><label>Publisher<input class="source-publisher" maxlength="80" placeholder="Publisher or author" /></label></div>
+        <div class="source-fields"><label>Published<input class="source-date" maxlength="32" placeholder="e.g. 2026-09-12" /></label><label>URL <input class="source-url" type="url" maxlength="500" placeholder="https://… (optional)" /></label></div>
+        <label>Evidence text<textarea class="source-text" rows="5" maxlength="12000" placeholder="Paste the source passage or transcript…"></textarea></label>
+      </article>
+    </template>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
